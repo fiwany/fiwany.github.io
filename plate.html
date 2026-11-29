@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Fiwany Wijaya</title>
-<link rel="stylesheet" href="styles.css?v=1795929688">
+<link rel="stylesheet" href="styles.css?v=1795931929">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .p-hero{position:relative;min-height:calc(100svh - 68px);background:#f7f7f7;display:flex;flex-direction:column;align-items:center;padding:28px 16px 32px;box-sizing:border-box;overflow:hidden}
@@ -48,6 +48,17 @@
 .p-pos{font-size:min(24px,calc((100vw - 26px) / 22.5));font-weight:500;white-space:nowrap;line-height:1.35;text-align:center;margin:16px 0 0;color:#231f20}
 .p-say{margin-top:32px!important}
 @media (max-width:700px){.p-say{margin-top:24px!important}.p-stage{min-height:248px!important}}
+.p-intro,.p-play{display:contents}
+@media (min-width:960px){
+ .p-hero{flex-direction:row!important;align-items:center!important;justify-content:center;gap:clamp(24px,4vw,72px);padding:24px clamp(24px,5vw,64px) 28px!important}
+ .p-intro{display:block;flex:0 1 520px}
+ .p-intro h1,.p-intro .p-pos{text-align:left!important}
+ .p-intro h1{font-size:clamp(52px,5.4vw,76px)!important}
+ .p-intro .p-pos{white-space:nowrap!important;font-size:clamp(17px,1.55vw,22px)!important;margin-top:20px!important}
+ .p-play{display:flex;flex-direction:column;align-items:center;flex:0 1 660px;min-width:0}
+ .p-play .p-say{margin-top:0!important}
+ .p-stage{width:min(640px,100%)!important;flex:none!important;height:min(600px,calc(100svh - 300px))!important;max-height:none!important;min-height:360px!important}
+}
 </style>
 </head>
 <body>
@@ -56,8 +67,11 @@
 <nav><a href="index.html#work" data-t="Work">Work</a><a href="about.html" data-t="About">About</a><a href="Fiwany_Wijaya_Resume.pdf" target="_blank" rel="noopener" data-t="Resume">Resume</a><a href="about.html" data-t="Contact">Contact</a></nav></header>
 
 <section class="p-hero" id="hero">
+  <div class="p-intro">
   <h1 id="hi">Hi, I’m Fiwany!</h1>
   <p class="p-pos">I help people articulate their lived experiences.<br>Now I’m learning to design for them.</p>
+  </div>
+  <div class="p-play">
   <p class="p-say" id="say" aria-live="polite"></p>
   <div class="p-stage" id="stage">
     <div class="p-plate"></div>
@@ -68,6 +82,7 @@
   <p class="p-course" id="course"></p>
   <p class="p-dish" id="dish"></p>
   <p class="p-hint">Use the arrows to see my other roles, or tap me to jump to the projects.</p>
+  </div>
 </section>
 
 <script>

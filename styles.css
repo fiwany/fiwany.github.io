@@ -1661,3 +1661,30 @@ blockquote{font-size:18px!important;font-weight:300!important;font-style:italic!
 p.wv,.prt3>p{font-size:14px!important;font-weight:300!important}
 body{font-family:var(--sans)}
 p.vnote,.vnote span{font-size:14px!important}
+/* ===== round 56 ===== */
+/* serif back for the two menu titles */
+.menu2>h2,.sq>h2{font-family:var(--serifd)!important;font-style:italic!important;font-weight:400!important;font-size:clamp(36px,4.2vw,52px)!important}
+/* header + footer aligned to the project text column (1000px) */
+body.proj .nav{padding-left:max(clamp(16px,5vw,64px),calc((100vw - 1000px) / 2));padding-right:max(clamp(16px,5vw,64px),calc((100vw - 1000px) / 2))}
+body.proj .foot .footin{max-width:1000px}
+/* footer: name left, email right, links below (desktop) */
+.foot .footin{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:6px 24px}
+.foot .fmail{grid-column:2;grid-row:1;justify-self:end}
+.foot .flinks{grid-column:1/-1;display:flex;gap:28px;margin-top:10px}
+.foot .flinks a{font-size:16px;font-weight:400;color:var(--ink);text-decoration:none}
+@media (max-width:700px){.foot .footin{grid-template-columns:1fr}.foot .fmail{grid-column:1;grid-row:auto;justify-self:start}.foot .flinks{display:none}}
+/* header + footer links turn red on hover */
+.nav nav a:hover,.nav nav a:focus-visible,.logo:hover,.foot a:hover,.foot a:focus-visible{color:var(--red)!important}
+/* project nav: no divider, hover in the next project's colour */
+.pnav{border-top:0!important;margin-top:8px!important}
+.pnav .next:hover .nt,.pnav .next:focus-visible .nt{color:var(--hc,var(--red))!important}
+.pnav .next.prev:hover .nt{color:var(--red)!important}
+/* one button style: 16px semibold red, no underline */
+.morelink,a.sqlink{font-family:var(--sans)!important;font-style:normal!important;font-size:16px!important;font-weight:600!important;color:var(--red)!important;text-decoration:none!important}
+.morelink:hover,a.sqlink:hover{transform:translateX(4px)}
+/* lock page title in the project colour */
+main.lock h1 .serif{color:var(--accent)}
+/* merge body small + caption into one Small style: 15px light; italics only for notes + quotes */
+.pc>p,.tstep>p,dd,.rcard p,.rc p,.scard p,ul>li.y,ul>li.x,.opt>span,figcaption,.legend,.mi i,.p-hint,table td,.fmail,p.wv,.prt3>p,.mbdir>p.mbn{font-size:15px!important;font-weight:300!important}
+p.vnote,.vnote span{font-size:15px!important}
+.foot .fname{justify-self:start}
