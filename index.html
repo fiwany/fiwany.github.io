@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiwany Wijaya</title>
-<link rel="stylesheet" href="styles.css?v=1795965676">
+<link rel="stylesheet" href="styles.css?v=1795973904">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .p-hero{position:relative;min-height:calc(100svh - 68px);background:#f7f7f7;display:flex;flex-direction:column;align-items:center;padding:28px 16px 32px;box-sizing:border-box;overflow:hidden}
@@ -59,6 +59,9 @@
  .p-stage{width:min(640px,100%)!important;flex:none!important;height:min(600px,calc(100svh - 300px))!important;max-height:none!important;min-height:360px!important}
 }
 @media (min-width:701px){.p-dish{min-height:calc(2 * 1.3em + 12px);align-content:flex-start}}
+@media (min-width:960px){.p-hero{align-items:flex-start!important}.p-intro{align-self:flex-start}}
+.p-dish a{display:inline-block;transition:transform .2s ease,text-shadow .2s ease,color .2s}
+.p-dish a:hover,.p-dish a:focus-visible{color:#231f20!important;text-decoration:none!important;transform:translateY(-2px);text-shadow:0 4px 8px rgba(35,31,32,.18)}
 .home2 .wwork{background:#fff}
 .home2{max-width:none!important;width:100%;padding:0!important;margin:0!important}.hab{background:var(--beige);width:100%;box-sizing:border-box;padding:clamp(56px,8vw,96px) 20px;text-align:center}.hab>*{max-width:760px;margin-left:auto;margin-right:auto}
 .morelink{display:inline-block;font-style:italic;font-size:clamp(24px,2.6vw,32px);color:var(--red);text-decoration:none;transition:transform .2s}.morelink:hover{transform:translateX(4px)}
@@ -126,9 +129,16 @@ const imgs={};
 function add(n,flip){ const im=new Image(); im.src=`susan/img/${n}.png`; im.alt=''; if(flip) im.style.transform='scaleX(-1)'; me.appendChild(im); imgs[n+(flip?'-m':'')]={im,v:V[n],flip}; }
 ROLES.forEach(r=>{ for(let j=0;j<4;j++){ add(`${r.key}-v${j}`); add(`${r.key}-${j}`); } add(`${r.key}-v1`,1); add(`${r.key}-v2`,1); });
 let shown=null, FH, cx, feetY;
-function layout(){ const W=stage.clientWidth, H=stage.clientHeight, sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); cx=W/2; feetY=pr.top-sr.top+pr.height*.62; FH=Math.min(feetY*.92, W*.9); if(shown) place(shown); arrows(); stage.style.marginTop=-Math.max(0,Math.round(feetY-FH-10))+'px'; }
+function layout(){ const W=stage.clientWidth, H=stage.clientHeight, sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); cx=W/2; feetY=pr.top-sr.top+pr.height*.62; FH=Math.min(feetY*.92, W*.9); if(shown) place(shown); arrows(); stage.style.marginTop=-Math.max(0,Math.round(feetY-FH-10))+'px'; alignIntro(); }
 function place(o){ const v=o.v, k=FH/(v.bot-v.top), fx=o.flip?v.w-v.fx:v.fx;
   Object.assign(o.im.style,{width:v.w*k+'px',height:v.h*k+'px',left:cx-v.w*k/2+'px',top:feetY-v.bot*k+'px'}); stage.style.setProperty('--ay',(feetY-FH/2)+'px'); }
+function alignIntro(){ const intro=document.querySelector('.p-intro'); if(!intro) return; intro.style.marginTop='';
+  const play=document.querySelector('.p-play'); play.style.marginTop='';
+  if(innerWidth<960) return; const hr0=hero.getBoundingClientRect(), free=hr0.bottom-parseFloat(getComputedStyle(hero).paddingBottom)-$('dish').parentElement.querySelector('.p-hint').getBoundingClientRect().bottom;
+  if(free>8) play.style.marginTop=Math.round(free/2)+'px';
+  const h1=$('hi').getBoundingClientRect(), ir=intro.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+  const arrowY=sr.top+(feetY-FH/2), d=Math.round(arrowY-(h1.top+h1.height/2)); intro.style.marginTop=(ir.top-hero.getBoundingClientRect().top+d-parseFloat(getComputedStyle(hero).paddingTop))+'px'; }
+addEventListener('resize',()=>requestAnimationFrame(alignIntro));
 function arrows(){ return; const r=ROLES[idx], o=imgs[`${r.key}-${r.seq[0]}`]; if(!o||!FH) return; const W=stage.clientWidth, w=o.v.w*FH/(o.v.bot-o.v.top), g=14;
   $('prev').style.left=Math.max(0,cx-w/2-g-44)+'px'; $('next').style.left=Math.min(W-44,cx+w/2+g)+'px'; $('next').style.right='auto'; }
 function show(n){ const o=imgs[n]; if(!o) return; if(shown&&shown!==o) shown.im.classList.remove('on'); o.im.classList.add('on'); shown=o; place(o); }
@@ -161,6 +171,6 @@ function tick(t){ const dt=Math.min(50,t-last); last=t;
 new ResizeObserver(()=>layout()).observe(stage); addEventListener('load',layout); layout(); window.__feet=()=>feetY+stage.getBoundingClientRect().top; setRole(0); requestAnimationFrame(tick);
 })();
 </script>
-<script src="fire.js?v=1795965676" defer></script><script src="lightbox.js?v=1795965676" defer></script>
+<script src="fire.js?v=1795973904" defer></script><script src="lightbox.js?v=1795973904" defer></script>
 </body>
 </html>
