@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiwany Wijaya</title>
-<link rel="stylesheet" href="styles.css?v=1795959565">
+<link rel="stylesheet" href="styles.css?v=1795965676">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .p-hero{position:relative;min-height:calc(100svh - 68px);background:#f7f7f7;display:flex;flex-direction:column;align-items:center;padding:28px 16px 32px;box-sizing:border-box;overflow:hidden}
@@ -46,7 +46,7 @@
 @media (min-width:701px){.p-stage{min-height:320px;max-height:min(520px,calc(100svh - 330px))}}
 .p-pos{font-size:min(24px,calc((100vw - 26px) / 22.5));font-weight:500;white-space:nowrap;line-height:1.35;text-align:center;margin:16px 0 0;color:#231f20}
 .p-say{margin-top:32px!important}
-@media (max-width:700px){.p-say{margin-top:24px!important}.p-stage{min-height:248px!important}}
+@media (max-width:700px){.p-say{margin-top:12px!important}.p-stage{min-height:248px!important}}
 .p-intro,.p-play{display:contents}
 @media (min-width:960px){
  .p-hero{flex-direction:row!important;align-items:center!important;justify-content:center;gap:clamp(24px,4vw,72px);padding:24px clamp(24px,5vw,64px) 28px!important}
@@ -126,7 +126,7 @@ const imgs={};
 function add(n,flip){ const im=new Image(); im.src=`susan/img/${n}.png`; im.alt=''; if(flip) im.style.transform='scaleX(-1)'; me.appendChild(im); imgs[n+(flip?'-m':'')]={im,v:V[n],flip}; }
 ROLES.forEach(r=>{ for(let j=0;j<4;j++){ add(`${r.key}-v${j}`); add(`${r.key}-${j}`); } add(`${r.key}-v1`,1); add(`${r.key}-v2`,1); });
 let shown=null, FH, cx, feetY;
-function layout(){ const W=stage.clientWidth, H=stage.clientHeight, sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); cx=W/2; feetY=pr.top-sr.top+pr.height*.62; FH=Math.min(feetY*.92, W*.9); if(shown) place(shown); arrows(); stage.style.marginTop=-Math.max(0,Math.round(feetY-FH-20))+'px'; }
+function layout(){ const W=stage.clientWidth, H=stage.clientHeight, sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); cx=W/2; feetY=pr.top-sr.top+pr.height*.62; FH=Math.min(feetY*.92, W*.9); if(shown) place(shown); arrows(); stage.style.marginTop=-Math.max(0,Math.round(feetY-FH-10))+'px'; }
 function place(o){ const v=o.v, k=FH/(v.bot-v.top), fx=o.flip?v.w-v.fx:v.fx;
   Object.assign(o.im.style,{width:v.w*k+'px',height:v.h*k+'px',left:cx-v.w*k/2+'px',top:feetY-v.bot*k+'px'}); stage.style.setProperty('--ay',(feetY-FH/2)+'px'); }
 function arrows(){ return; const r=ROLES[idx], o=imgs[`${r.key}-${r.seq[0]}`]; if(!o||!FH) return; const W=stage.clientWidth, w=o.v.w*FH/(o.v.bot-o.v.top), g=14;
@@ -161,6 +161,6 @@ function tick(t){ const dt=Math.min(50,t-last); last=t;
 new ResizeObserver(()=>layout()).observe(stage); addEventListener('load',layout); layout(); window.__feet=()=>feetY+stage.getBoundingClientRect().top; setRole(0); requestAnimationFrame(tick);
 })();
 </script>
-<script src="fire.js?v=1795959565" defer></script><script src="lightbox.js?v=1795959565" defer></script>
+<script src="fire.js?v=1795965676" defer></script><script src="lightbox.js?v=1795965676" defer></script>
 </body>
 </html>
