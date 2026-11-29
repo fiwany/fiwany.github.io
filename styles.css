@@ -1688,3 +1688,31 @@ main.lock h1 .serif{color:var(--accent)}
 .pc>p,.tstep>p,dd,.rcard p,.rc p,.scard p,ul>li.y,ul>li.x,.opt>span,figcaption,.legend,.mi i,.p-hint,table td,.fmail,p.wv,.prt3>p,.mbdir>p.mbn{font-size:15px!important;font-weight:300!important}
 p.vnote,.vnote span{font-size:15px!important}
 .foot .fname{justify-self:start}
+/* ===== round 57 ===== */
+:root{--brown:#231f20}
+/* divider back above project nav */
+.pnav{border-top:1px solid var(--line)!important;margin-top:24px!important}
+/* header + footer: no colour on hover (lift like before) */
+.nav nav a:hover,.nav nav a:focus-visible,.logo:hover,.foot a:hover,.foot a:focus-visible{color:inherit!important}
+/* footer: one row, name left, LinkedIn + Contact right, all pages */
+.foot .footin{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;flex-wrap:nowrap;gap:16px}
+.foot .flinks{display:flex!important;gap:24px;margin:0!important}
+.foot .flinks a{font-size:16px;font-weight:400;color:var(--ink);text-decoration:none}
+/* buttons: hover turns black, lifts with a shadow */
+.morelink,a.sqlink{transition:transform .2s ease,text-shadow .2s ease,color .2s}
+.morelink:hover,a.sqlink:hover,.morelink:focus-visible,a.sqlink:focus-visible{color:var(--ink)!important;transform:translateY(-3px)!important;text-shadow:0 4px 8px rgba(35,31,32,.18)}
+/* captions sit close to the image above, with clear space below */
+figure figcaption,.row figcaption,.gal3 figcaption,p.vcap{margin-top:8px!important;margin-bottom:0}
+p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
+.vis>p.vnote,figure+p.vnote{margin-top:8px!important}
+.row,.gal3,.vis{row-gap:32px}
+/* re:Fresh shelf chart: one size (14px) */
+.shelf2,.shelf2 *{font-size:14px!important}
+.s2name{font-weight:600}.s2note{font-weight:300}
+.s2noteh{text-transform:none!important;letter-spacing:0!important;font-weight:700!important;color:var(--ink)!important}
+.s2axis span{font-weight:600}
+.vis>.row+.row,.vis>.gvrow+.row,.vis>.row+.gvrow,.vis>figure+.row,.vis>.row+figure{margin-top:40px!important}
+.s2foot{position:relative;height:36px;padding-top:0!important;text-align:left}
+.s2foot span{position:absolute!important;left:50%!important;top:16px;transform:translateX(-50%);white-space:nowrap}
+.s2foot::before{left:50%!important;transform:translateX(-1px)!important}
+@media (max-width:700px){.s2foot span{top:10px}}
