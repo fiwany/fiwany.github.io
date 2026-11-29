@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiwany Wijaya</title>
-<link rel="stylesheet" href="styles.css?v=1795944329">
+<link rel="stylesheet" href="styles.css?v=1795944589">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .p-hero{position:relative;min-height:calc(100svh - 68px);background:#f7f7f7;display:flex;flex-direction:column;align-items:center;padding:28px 16px 32px;box-sizing:border-box;overflow:hidden}
@@ -59,11 +59,6 @@
  .p-stage{width:min(640px,100%)!important;flex:none!important;height:min(600px,calc(100svh - 300px))!important;max-height:none!important;min-height:360px!important}
 }
 @media (min-width:701px){.p-dish{min-height:calc(2 * 1.3em + 12px);align-content:flex-start}}
-/* one background for the whole homepage */
-body{background:#f7f7f7}
-.menu2,.hab,.foot{background:#f7f7f7!important}
-.menu2{padding-top:clamp(40px,6vw,80px)!important}
-.hab{padding-top:clamp(24px,4vw,48px)!important}
 .home2 .wwork{background:#fff}
 .home2{max-width:none!important;width:100%;padding:0!important;margin:0!important}.hab{background:var(--beige);width:100%;box-sizing:border-box;padding:clamp(56px,8vw,96px) 20px;text-align:center}.hab>*{max-width:760px;margin-left:auto;margin-right:auto}
 .morelink{display:inline-block;font-style:italic;font-size:clamp(24px,2.6vw,32px);color:var(--red);text-decoration:none;transition:transform .2s}.morelink:hover{transform:translateX(4px)}
@@ -166,6 +161,6 @@ function tick(t){ const dt=Math.min(50,t-last); last=t;
 new ResizeObserver(()=>layout()).observe(stage); addEventListener('load',layout); layout(); window.__feet=()=>feetY+stage.getBoundingClientRect().top; setRole(0); requestAnimationFrame(tick);
 })();
 </script>
-<script src="fire.js?v=1795944329" defer></script><script src="lightbox.js?v=1795944329" defer></script>
+<script src="fire.js?v=1795944589" defer></script><script src="lightbox.js?v=1795944589" defer></script>
 </body>
 </html>
