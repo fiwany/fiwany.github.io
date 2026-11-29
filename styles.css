@@ -1594,3 +1594,4 @@ body.more .partn{color:#f5a800!important}
  .s2footrow{border-top:0}
  .s2foot span{background:#f6f5f2;padding:0 4px}
 }
+/* round 50: no lock icons */ .lk,.lockic{display:none!important}
