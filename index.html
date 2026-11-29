@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiwany Wijaya</title>
-<link rel="stylesheet" href="styles.css?v=1795974141">
+<link rel="stylesheet" href="styles.css?v=1795974428">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .p-hero{position:relative;min-height:calc(100svh - 68px);background:#f7f7f7;display:flex;flex-direction:column;align-items:center;padding:28px 16px 32px;box-sizing:border-box;overflow:hidden}
@@ -137,8 +137,13 @@ function place(o){ const v=o.v, k=FH/(v.bot-v.top), fx=o.flip?v.w-v.fx:v.fx;
   Object.assign(o.im.style,{width:v.w*k+'px',height:v.h*k+'px',left:cx-v.w*k/2+'px',top:feetY-v.bot*k+'px'}); stage.style.setProperty('--ay',(feetY-FH/2)+'px'); }
 function alignIntro(){ const intro=document.querySelector('.p-intro'); if(!intro) return; intro.style.marginTop='';
   const play=document.querySelector('.p-play'); play.style.marginTop='';
-  if(innerWidth<960) return; const hr0=hero.getBoundingClientRect(), free=hr0.bottom-parseFloat(getComputedStyle(hero).paddingBottom)-$('dish').getBoundingClientRect().bottom;
-  if(free>8) play.style.marginTop=Math.round(free/2)+'px';
+  if(innerWidth<960) return; const hr0=hero.getBoundingClientRect(), dish=$('dish'), dr=dish.getBoundingClientRect();
+  let tallest=0; ROLES.forEach(r=>{ const cl=dish.cloneNode(false); cl.removeAttribute('id'); cl.style.cssText='position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:'+dish.parentElement.clientWidth+'px';
+    cl.innerHTML='<span class="pk">Pick one:</span>'+P.filter(p=>p.cat===r.cat).map(p=>`<a>${p.title}</a>`).join(''); dish.parentElement.appendChild(cl);
+    const cr=cl.getBoundingClientRect(), as=[...cl.querySelectorAll('a')].map(x=>x.getBoundingClientRect().bottom-cr.top); tallest=Math.max(tallest,...as); cl.remove(); });
+  const lb=dr.top+tallest;
+  const topGap=$('say').getBoundingClientRect().top-hr0.top, botGap=hr0.bottom-lb, dv=Math.round((botGap-topGap)/2);
+  if(dv>0) play.style.marginTop=dv+'px';
   const h1=$('hi').getBoundingClientRect(), ir=intro.getBoundingClientRect(), sr=stage.getBoundingClientRect();
   const arrowY=sr.top+(feetY-FH/2), d=Math.round(arrowY-(h1.top+h1.height/2)); intro.style.marginTop=(ir.top-hero.getBoundingClientRect().top+d-parseFloat(getComputedStyle(hero).paddingTop))+'px'; }
 addEventListener('resize',()=>requestAnimationFrame(alignIntro));
@@ -150,7 +155,7 @@ function setRole(i){
   idx=(i+ROLES.length)%ROLES.length; const r=ROLES[idx];
   hero.style.setProperty('--rc',r.col); $('hi').style.color=r.col;
   const say=$('say'), txt='I’m a '+r.name; say.classList.add('out'); clearTimeout(say._t); say._t=setTimeout(()=>{ say.textContent=txt; say.classList.remove('out'); },reduce||!role?0:280);
-  arrows(); $('course').textContent=['Appetizer','Entrée','Dessert'][idx];
+  arrows(); requestAnimationFrame(()=>requestAnimationFrame(alignIntro)); $('course').textContent=['Appetizer','Entrée','Dessert'][idx];
   $('dish').innerHTML='<span class="pk">Pick one:</span><span class="pl">'+P.filter(p=>p.cat===r.cat).map(p=>`<a href="${p.slug}.html">${p.title}${LOCK.includes(p.slug)?LOCKSVG:''}</a>`).join('')+'</span>';
   if(!role||reduce){ role=r; seqI=0; show(`${r.key}-${r.seq[0]}`); return; }
   me.classList.add('fade'); clearTimeout(me._f); me._f=setTimeout(()=>{ role=r; seqI=0; seqT=0; show(`${r.key}-${r.seq[0]}`); me.classList.remove('fade'); },220); return;
@@ -174,6 +179,6 @@ function tick(t){ const dt=Math.min(50,t-last); last=t;
 new ResizeObserver(()=>layout()).observe(stage); addEventListener('load',layout); layout(); window.__feet=()=>feetY+stage.getBoundingClientRect().top; setRole(0); requestAnimationFrame(tick);
 })();
 </script>
-<script src="fire.js?v=1795974141" defer></script><script src="lightbox.js?v=1795974141" defer></script>
+<script src="fire.js?v=1795974428" defer></script><script src="lightbox.js?v=1795974428" defer></script>
 </body>
 </html>
