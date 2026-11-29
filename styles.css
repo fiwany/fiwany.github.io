@@ -1616,3 +1616,9 @@ body.more .partn{color:#f5a800!important}
 .th{font-size:clamp(24px,2.6vw,32px)!important}
 /* round 53: mobile menu in sentence case, smaller than the name */
 @media (max-width:700px){.nav.open nav a{font-size:17px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}}
+/* round 54: plain navigation, smaller more-about, sans story captions */
+.morelink{font-size:18px!important}
+.row figure.story figcaption em{font-family:"Hanken Grotesk",system-ui,sans-serif!important;font-style:normal!important;font-weight:600!important;font-size:16px!important}
+.pnav .label,body.more .pnav .label{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;color:var(--muted)!important;margin-bottom:4px}
+.pnav .nt,body.more .pnav .nt,body.more .next .nt{font-weight:400!important;font-size:18px!important;color:var(--ink)!important;line-height:1.3}
+.pnav .next:hover .nt{color:var(--red)!important;transform:none;text-shadow:none}
