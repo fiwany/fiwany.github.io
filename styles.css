@@ -1716,3 +1716,5 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
 .s2foot span{position:absolute!important;left:50%!important;top:16px;transform:translateX(-50%);white-space:nowrap}
 .s2foot::before{left:50%!important;transform:translateX(-1px)!important}
 @media (max-width:700px){.s2foot span{top:10px}}
+.hab .bal,.hab .bal2{display:block;text-wrap:balance}
+@media (max-width:700px){.hab .bal{text-wrap:pretty}}

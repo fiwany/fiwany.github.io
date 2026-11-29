@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Fiwany Wijaya</title>
-<link rel="stylesheet" href="styles.css?v=1795933407">
+<link rel="stylesheet" href="styles.css?v=1795934605">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .p-hero{position:relative;min-height:calc(100svh - 68px);background:#f7f7f7;display:flex;flex-direction:column;align-items:center;padding:28px 16px 32px;box-sizing:border-box;overflow:hidden}
@@ -59,6 +59,7 @@
  .p-play .p-say{margin-top:0!important}
  .p-stage{width:min(640px,100%)!important;flex:none!important;height:min(600px,calc(100svh - 300px))!important;max-height:none!important;min-height:360px!important}
 }
+@media (min-width:701px){.p-dish{min-height:calc(2 * 1.3em + 12px);align-content:flex-start}}
 </style>
 </head>
 <body>
@@ -101,10 +102,10 @@ const imgs={};
 function add(n,flip){ const im=new Image(); im.src=`susan/img/${n}.png`; im.alt=''; if(flip) im.style.transform='scaleX(-1)'; me.appendChild(im); imgs[n+(flip?'-m':'')]={im,v:V[n],flip}; }
 ROLES.forEach(r=>{ for(let j=0;j<4;j++){ add(`${r.key}-v${j}`); add(`${r.key}-${j}`); } add(`${r.key}-v1`,1); add(`${r.key}-v2`,1); });
 let shown=null, FH, cx, feetY;
-function layout(){ const W=stage.clientWidth, H=stage.clientHeight, sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); cx=W/2; feetY=pr.top-sr.top+pr.height*.62; FH=Math.min(feetY*.92, W*.9); if(shown) place(shown); arrows(); }
+function layout(){ const W=stage.clientWidth, H=stage.clientHeight, sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); cx=W/2; feetY=pr.top-sr.top+pr.height*.62; FH=Math.min(feetY*.92, W*.9); if(shown) place(shown); arrows(); stage.style.marginTop=-Math.max(0,Math.round(feetY-FH-20))+'px'; }
 function place(o){ const v=o.v, k=FH/(v.bot-v.top), fx=o.flip?v.w-v.fx:v.fx;
   Object.assign(o.im.style,{width:v.w*k+'px',height:v.h*k+'px',left:cx-v.w*k/2+'px',top:feetY-v.bot*k+'px'}); stage.style.setProperty('--ay',(feetY-FH/2)+'px'); }
-function arrows(){ const r=ROLES[idx], o=imgs[`${r.key}-${r.seq[0]}`]; if(!o||!FH) return; const W=stage.clientWidth, w=o.v.w*FH/(o.v.bot-o.v.top), g=14;
+function arrows(){ return; const r=ROLES[idx], o=imgs[`${r.key}-${r.seq[0]}`]; if(!o||!FH) return; const W=stage.clientWidth, w=o.v.w*FH/(o.v.bot-o.v.top), g=14;
   $('prev').style.left=Math.max(0,cx-w/2-g-44)+'px'; $('next').style.left=Math.min(W-44,cx+w/2+g)+'px'; $('next').style.right='auto'; }
 function show(n){ const o=imgs[n]; if(!o) return; if(shown&&shown!==o) shown.im.classList.remove('on'); o.im.classList.add('on'); shown=o; place(o); }
 let idx=0, role=null, seqI=0, seqT=0, twirl=null;
