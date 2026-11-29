@@ -1595,3 +1595,12 @@ body.more .partn{color:#f5a800!important}
  .s2foot span{background:#f6f5f2;padding:0 4px}
 }
 /* round 50: no lock icons */ .lk,.lockic{display:none!important}
+/* round 51: about roles flip on phones */
+.aflip{display:none}
+@media (max-width:700px){
+ .aflip{display:block;margin:6px 0 22px}
+ .aflip+.aroles{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .aflip .pwrap{min-width:16em}
+ .aflip .prism span{font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.aflip{display:none}.aflip+.aroles{position:static;width:auto;height:auto;clip:auto}}
