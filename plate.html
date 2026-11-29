@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Fiwany Wijaya</title>
-<link rel="stylesheet" href="styles.css?v=1795974587">
+<link rel="stylesheet" href="styles.css?v=1795975207">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .p-hero{position:relative;min-height:calc(100svh - 68px);background:#f7f7f7;display:flex;flex-direction:column;align-items:center;padding:28px 16px 32px;box-sizing:border-box;overflow:hidden}
@@ -60,6 +60,11 @@
  .p-stage{width:min(640px,100%)!important;flex:none!important;height:min(600px,calc(100svh - 300px))!important;max-height:none!important;min-height:360px!important}
 }
 @media (min-width:701px){.p-dish{min-height:calc(2 * 1.3em + 12px);align-content:flex-start}}
+@media (min-width:960px){.p-hero{align-items:flex-start!important}.p-intro{align-self:flex-start}}
+.p-dish a{display:inline-block;transition:transform .2s ease,text-shadow .2s ease,color .2s}
+.p-dish a:hover,.p-dish a:focus-visible{color:#231f20!important;text-decoration:none!important;transform:translateY(-2px);text-shadow:0 4px 8px rgba(35,31,32,.18)}
+.p-hint-d{display:none}
+@media (min-width:960px){.p-hint-d{display:block;text-align:left!important;margin-top:28px!important;max-width:none}.p-play .p-hint{display:none}}
 </style>
 </head>
 <body>
@@ -70,7 +75,8 @@
 <section class="p-hero" id="hero">
   <div class="p-intro">
   <h1 id="hi">Hi, I’m Fiwany!</h1>
-  <p class="p-pos">I help people articulate their lived experiences.<br>Now I’m learning to design for them.</p>
+  <p class="p-pos">I help people put their experiences into words.<br>Now I want to design them.</p>
+  <p class="p-hint p-hint-d">Use the arrows to learn more about me.</p>
   </div>
   <div class="p-play">
   <p class="p-say" id="say" aria-live="polite"></p>
@@ -82,7 +88,7 @@
   </div>
   <p class="p-course" id="course"></p>
   <p class="p-dish" id="dish"></p>
-  <p class="p-hint">Use the arrows to see my other roles, or tap me to jump to the projects.</p>
+  <p class="p-hint">Use the arrows to learn more about me.</p>
   </div>
 </section>
 
@@ -102,18 +108,30 @@ const imgs={};
 function add(n,flip){ const im=new Image(); im.src=`susan/img/${n}.png`; im.alt=''; if(flip) im.style.transform='scaleX(-1)'; me.appendChild(im); imgs[n+(flip?'-m':'')]={im,v:V[n],flip}; }
 ROLES.forEach(r=>{ for(let j=0;j<4;j++){ add(`${r.key}-v${j}`); add(`${r.key}-${j}`); } add(`${r.key}-v1`,1); add(`${r.key}-v2`,1); });
 let shown=null, FH, cx, feetY;
-function layout(){ const W=stage.clientWidth, H=stage.clientHeight, sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); cx=W/2; feetY=pr.top-sr.top+pr.height*.62; FH=Math.min(feetY*.92, W*.9); if(shown) place(shown); arrows(); stage.style.marginTop=-Math.max(0,Math.round(feetY-FH-10))+'px'; }
+function layout(){ const W=stage.clientWidth, H=stage.clientHeight, sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); cx=W/2; feetY=pr.top-sr.top+pr.height*.62; FH=Math.min(feetY*.92, W*.9); if(shown) place(shown); arrows(); stage.style.marginTop=-Math.max(0,Math.round(feetY-FH-10))+'px'; alignIntro(); }
 function place(o){ const v=o.v, k=FH/(v.bot-v.top), fx=o.flip?v.w-v.fx:v.fx;
   Object.assign(o.im.style,{width:v.w*k+'px',height:v.h*k+'px',left:cx-v.w*k/2+'px',top:feetY-v.bot*k+'px'}); stage.style.setProperty('--ay',(feetY-FH/2)+'px'); }
-function arrows(){ return; const r=ROLES[idx], o=imgs[`${r.key}-${r.seq[0]}`]; if(!o||!FH) return; const W=stage.clientWidth, w=o.v.w*FH/(o.v.bot-o.v.top), g=14;
-  $('prev').style.left=Math.max(0,cx-w/2-g-44)+'px'; $('next').style.left=Math.min(W-44,cx+w/2+g)+'px'; $('next').style.right='auto'; }
+function alignIntro(){ const intro=document.querySelector('.p-intro'); if(!intro) return; intro.style.marginTop='';
+  const play=document.querySelector('.p-play'); play.style.marginTop='';
+  if(innerWidth<960) return; const hr0=hero.getBoundingClientRect(), dish=$('dish'), dr=dish.getBoundingClientRect();
+  let tallest=0; ROLES.forEach(r=>{ const cl=dish.cloneNode(false); cl.removeAttribute('id'); cl.style.cssText='position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:'+dish.parentElement.clientWidth+'px';
+    cl.innerHTML='<span class="pk">Pick one:</span>'+P.filter(p=>p.cat===r.cat).map(p=>`<a>${p.title}</a>`).join(''); dish.parentElement.appendChild(cl);
+    const cr=cl.getBoundingClientRect(), as=[...cl.querySelectorAll('a')].map(x=>x.getBoundingClientRect().bottom-cr.top); tallest=Math.max(tallest,...as); cl.remove(); });
+  const lb=dr.top+tallest;
+  const topGap=$('say').getBoundingClientRect().top-hr0.top, botGap=hr0.bottom-lb, dv=Math.round((botGap-topGap)/2);
+  if(dv>0) play.style.marginTop=dv+'px';
+  const h1=$('hi').getBoundingClientRect(), ir=intro.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+  const arrowY=sr.top+(feetY-FH/2), d=Math.round(arrowY-(h1.top+h1.height/2)); intro.style.marginTop=(ir.top-hero.getBoundingClientRect().top+d-parseFloat(getComputedStyle(hero).paddingTop))+'px'; }
+addEventListener('resize',()=>requestAnimationFrame(alignIntro));
+function arrows(){ const sr=stage.getBoundingClientRect(), pr=document.querySelector('.p-plate').getBoundingClientRect(); if(!pr.width) return;
+  const l=pr.left-sr.left, r=pr.right-sr.left; $('prev').style.left=Math.round(l-9)+'px'; $('next').style.left=Math.round(r-35)+'px'; $('next').style.right='auto'; }
 function show(n){ const o=imgs[n]; if(!o) return; if(shown&&shown!==o) shown.im.classList.remove('on'); o.im.classList.add('on'); shown=o; place(o); }
 let idx=0, role=null, seqI=0, seqT=0, twirl=null;
 function setRole(i){
   idx=(i+ROLES.length)%ROLES.length; const r=ROLES[idx];
   hero.style.setProperty('--rc',r.col); $('hi').style.color=r.col;
   const say=$('say'), txt='I’m a '+r.name; say.classList.add('out'); clearTimeout(say._t); say._t=setTimeout(()=>{ say.textContent=txt; say.classList.remove('out'); },reduce||!role?0:280);
-  arrows(); $('course').textContent=['Appetizer','Entrée','Dessert'][idx];
+  arrows(); requestAnimationFrame(()=>requestAnimationFrame(alignIntro)); $('course').textContent=['Appetizer','Entrée','Dessert'][idx];
   $('dish').innerHTML='<span class="pk">Pick one:</span><span class="pl">'+P.filter(p=>p.cat===r.cat).map(p=>`<a href="${p.slug}.html">${p.title}${LOCK.includes(p.slug)?LOCKSVG:''}</a>`).join('')+'</span>';
   if(!role||reduce){ role=r; seqI=0; show(`${r.key}-${r.seq[0]}`); return; }
   me.classList.add('fade'); clearTimeout(me._f); me._f=setTimeout(()=>{ role=r; seqI=0; seqT=0; show(`${r.key}-${r.seq[0]}`); me.classList.remove('fade'); },220); return;
