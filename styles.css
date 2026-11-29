@@ -1622,3 +1622,42 @@ body.more .partn{color:#f5a800!important}
 .pnav .label,body.more .pnav .label{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;color:var(--muted)!important;margin-bottom:4px}
 .pnav .nt,body.more .pnav .nt,body.more .next .nt{font-weight:400!important;font-size:18px!important;color:var(--ink)!important;line-height:1.3}
 .pnav .next:hover .nt{color:var(--red)!important;transform:none;text-shadow:none}
+/* ===== round 55: type system (10 styles) ===== */
+:root{--sans:"Hanken Grotesk",system-ui,sans-serif;--serifd:"Playfair Display",Georgia,serif}
+/* 1 Display: serif italic, page titles only */
+.p-hero h1,.aname,.ptop h1,.ptop h1 .serif,h1>span.serif{font-family:var(--serifd)!important;font-style:italic!important;font-weight:400!important;font-size:clamp(42px,5.5vw,64px)!important;line-height:1.08!important}
+/* 2 Section title: sans 34 medium */
+h2.btitle,h2.sec,h2.parth,.menu2>h2,.sq>h2,.hab h2{font-family:var(--sans)!important;font-style:normal!important;font-weight:500!important;font-size:clamp(26px,3vw,34px)!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important}
+/* 3 Intro line: 24 regular */
+p.lede,.p-pos{font-family:var(--sans)!important;font-style:normal!important;font-weight:400!important}
+p.lede{font-size:clamp(19px,2vw,24px)!important;line-height:1.4!important}
+/* 4 Card heading: 20 bold */
+.mcard h3,.kw h4,h3.th,.rcard h3,.rc h4,.scard h4,.rec h4,.blk h4,.col h4,.vis h4,main h4,.pq h4{font-family:var(--sans)!important;font-style:normal!important;font-weight:700!important;font-size:20px!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+.mcard h3{font-size:22px!important}
+/* 5 Body 18 light / 6 Body small 16 light */
+.outcome p:not(.label),.outcome li{font-weight:300!important;font-size:18px!important}
+.pc>p,.tstep>p,dd,.rcard p,.rc p,.scard p{font-weight:300!important;font-size:16px!important}
+/* 7 Caption 14 light (italic for notes) */
+figcaption,.vnote,.legend,.mi i,.p-hint,table td,.fmail{font-size:14px!important;font-weight:300!important;letter-spacing:0!important}
+.vnote{font-style:italic!important}
+/* 8 Label: 13 semibold caps spaced */
+.label,p.label,.mc,dt,.pk:not(.p-dish .pk),.tkick,p.kind,.p-course,.wroles span,.exn,.tstub .admit,.s2noteh,th,.aflip .prism span{font-family:var(--sans)!important;font-style:normal!important;font-size:13px!important;font-weight:600!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.pnav .label{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important}
+.p-course{font-size:14px!important}
+/* 9 Links: 16 regular (coloured project links stay semibold) */
+.nav nav a,.pnav .nt{font-weight:400!important}
+.p-dish .pk{font-size:16px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important}
+.morelink{font-size:18px!important;font-weight:600!important}
+/* 10 Stat number: sans 72 semibold */
+.statn,p.num,.bignum .num{font-family:var(--sans)!important;font-style:normal!important;font-weight:600!important;font-size:clamp(48px,6vw,72px)!important;line-height:1!important}
+p.numsub{font-size:18px!important;font-weight:300!important}
+.mcard h3{font-size:20px!important}
+.mi b{font-size:16px!important;font-weight:600!important}
+ul>li.y,ul>li.x,.opt>span{font-size:16px!important;font-weight:300!important}
+.fhead>span,p.fk,.scaleends>span,.rc>p.rk{font-size:13px!important;font-weight:600!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+p.partd{font-size:18px!important;font-weight:300!important}
+blockquote{font-size:18px!important;font-weight:300!important;font-style:italic!important}
+.p-course{font-size:13px!important}
+p.wv,.prt3>p{font-size:14px!important;font-weight:300!important}
+body{font-family:var(--sans)}
+p.vnote,.vnote span{font-size:14px!important}
