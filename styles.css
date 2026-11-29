@@ -1614,3 +1614,5 @@ body.more .partn{color:#f5a800!important}
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 30% 20%,#fffdf8 0,#f8f2e6 100%)!important;
  box-shadow:0 1px 1px rgba(60,40,20,.08),0 4px 8px -2px rgba(60,40,20,.12),0 18px 36px -14px rgba(60,40,20,.32)!important}
 .th{font-size:clamp(24px,2.6vw,32px)!important}
+/* round 53: mobile menu in sentence case, smaller than the name */
+@media (max-width:700px){.nav.open nav a{font-size:17px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}}
