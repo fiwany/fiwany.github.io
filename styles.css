@@ -1718,3 +1718,6 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
 @media (max-width:700px){.s2foot span{top:10px}}
 .hab .bal,.hab .bal2{display:block;text-wrap:balance}
 @media (max-width:700px){.hab .bal{text-wrap:pretty}}
+@media (min-width:701px){.mbfin{max-width:min(1000px,calc((100vh - 170px) * 1.08))}}
+.wheels .wheel{overflow:visible}
+@media (max-width:700px){.wheels .wheel{max-width:210px!important}}
