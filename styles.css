@@ -1723,3 +1723,15 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
 @media (max-width:700px){.wheels .wheel{max-width:210px!important}}
 .fit2{margin-top:24px}.fit2q{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:700px){.fit2q{grid-template-columns:1fr}}
+/* round 58 */
+.qrow{align-items:start!important}
+.qrow .parr{align-self:start;margin-top:52px}
+.exn{margin-bottom:6px!important}
+.pq blockquote+blockquote{margin-top:10px}
+.fit2q .bubble{display:flex;flex-direction:column;margin:0}
+.fit2q .bubble blockquote{flex:1}
+.fit2q .bubble figcaption{margin-top:12px}
+.propnote{margin-top:32px;padding:20px 24px;background:#f6f5f2;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.propnote p{margin:0;font-size:15px;font-weight:300;max-width:60ch}
+@media (max-width:700px){.qrow .parr{margin:0}}
+.exn{margin-top:28px!important}.qrow{margin-bottom:12px!important}
