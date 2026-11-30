@@ -1771,3 +1771,9 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
 .ptable .ptrow:last-child .chat{border-radius:0 0 18px 18px}
 @media (max-width:700px){.ptable .ptrow{margin-bottom:24px}.ptable .chat,.ptable .ptrhead+.ptrow .chat,.ptable .ptrow:last-child .chat{border-radius:18px}}
 .probs.ptable{gap:0!important;row-gap:0!important}.ptable .exn{margin-bottom:12px!important}@media (max-width:700px){.probs.ptable{display:block}}
+/* round 62: mobile example separators (lighter than section dividers) */
+@media (max-width:700px){
+ .ptable .ptrow{margin-bottom:0!important;padding:0 0 28px!important}
+ .ptable .ptrow+.ptrow{padding-top:28px!important;background:radial-gradient(circle,#c9c3bb 1.5px,transparent 2px) top center/12px 4px repeat-x}
+}
+@media (max-width:700px){.ptable .ptrhead+.ptrow{background:none!important;padding-top:0!important}}
