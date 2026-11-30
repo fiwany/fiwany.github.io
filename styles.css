@@ -1735,3 +1735,25 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
 .propnote p{margin:0;font-size:15px;font-weight:300;max-width:60ch}
 @media (max-width:700px){.qrow .parr{margin:0}}
 .exn{margin-top:28px!important}.qrow{margin-bottom:12px!important}
+/* round 59: examples as a table */
+.ptable .ptrow{display:grid;grid-template-columns:1.25fr 40px 1fr 40px 1.2fr;gap:0 16px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.ptable .ptrhead{border-top:0;padding:4px 0 10px}
+.ptable .ptrhead .pk{margin:0}
+.ptable .ptsub{padding-bottom:0}
+.ptable .ptsub+.ptrow{border-top:0;padding-top:12px}
+.ptable .parr{align-self:center;margin:0}
+.ptable .ptrow>.pm,.ptable .ptrow>.pc{align-self:center}
+.ptable .mk{display:none}
+.ptable blockquote{margin:0}
+.botq{font-size:14px;font-weight:300;color:var(--muted);margin:0 0 8px}
+.botq b{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+@media (max-width:700px){
+ .ptable .ptrhead{display:none}
+ .ptable .ptrow{grid-template-columns:1fr;gap:10px}
+ .ptable .ptrow>span:empty,.ptable .ptrow>div:empty{display:none}
+ .ptable .mk{display:block}
+ .ptable .parr{transform:rotate(90deg);justify-self:start;margin-left:18px}
+}
+.ptable blockquote{background:#efe8fa;border-radius:14px;padding:18px 22px;font-style:italic;font-size:19px;line-height:1.35}
+@media (max-width:700px){.ptable blockquote{font-size:17px}}
+@media (min-width:701px){.ptable .hasq>.parr,.ptable .hasq>.pm{align-self:end;margin-bottom:16px}.ptable .hasq>.pc{align-self:end}}
