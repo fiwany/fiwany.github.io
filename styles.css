@@ -1763,3 +1763,11 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
 .chat .cb.bot{align-self:flex-start;background:#fff;color:var(--ink);font-weight:300;border-bottom-left-radius:4px}
 .chat .cb.you{align-self:flex-end;background:#efe8fa;font-style:italic;font-size:16px;border-bottom-right-radius:4px}
 @media (min-width:701px){.ptable .ptrow>.parr,.ptable .ptrow>.pm{align-self:end;margin-bottom:22px}.ptable .ptrow>.pc{align-self:end}}
+/* round 61: one continuous chat thread */
+.ptable .ptrow{border-top:0!important;padding:0!important}
+.ptable .ptrhead{padding:4px 0 10px!important}
+.ptable .chat{border-radius:0;padding:12px 14px 22px}
+.ptable .ptrhead+.ptrow .chat{border-radius:18px 18px 0 0;padding-top:16px}
+.ptable .ptrow:last-child .chat{border-radius:0 0 18px 18px}
+@media (max-width:700px){.ptable .ptrow{margin-bottom:24px}.ptable .chat,.ptable .ptrhead+.ptrow .chat,.ptable .ptrow:last-child .chat{border-radius:18px}}
+.probs.ptable{gap:0!important;row-gap:0!important}.ptable .exn{margin-bottom:12px!important}@media (max-width:700px){.probs.ptable{display:block}}
