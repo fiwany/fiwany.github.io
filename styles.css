@@ -1789,3 +1789,5 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
 .fill .fb{transform-box:fill-box;transform-origin:center;transform:scaleX(.2);opacity:0;transition:transform .7s ease var(--d),opacity .7s ease var(--d)}
 .fill.in .fb{transform:none;opacity:1}
 @media (max-width:900px){.wrongrow.inv{grid-template-columns:1fr!important}.wrongrow.inv>div{order:-1}}
+/* r64 yellow pages: headings black like the blue/red pages; labels stay yellow */
+body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="#f5a800"] main h3{color:var(--ink)!important}
