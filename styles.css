@@ -1836,3 +1836,10 @@ body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="
 .hbridge p:last-child{font-size:16px!important;line-height:1.45;margin:0;color:#231f20;font-weight:500}
 .hfoot{text-align:center;font-size:15px!important;color:var(--muted);margin-top:14px!important}
 @media (max-width:900px){.hyp{grid-template-columns:1fr;padding:20px 16px;gap:14px}.hmid{flex-direction:column}.hmid svg{transform:rotate(90deg);width:36px}.hcard::after{display:none}}
+/* r68 */
+.sbfind h4{font-size:21px;font-weight:600;line-height:1.3;margin:0 0 4px;color:var(--ink)}
+.sbfind p{font-size:15px!important;margin:0 0 8px;color:var(--muted)}
+.tlrecm .sbfind h4{font-size:17px}
+.scard h4{font-size:15px!important;white-space:nowrap}
+@media (max-width:900px){.scard h4{white-space:normal}}
+.recpanel .sbfind h4{font-size:24px}.recpanel .sbfind p{margin-bottom:14px}.recpanel .rec h4{font-size:17px!important}
