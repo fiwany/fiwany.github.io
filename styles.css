@@ -1782,4 +1782,10 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
  .ptable .ptrow>.pc>p:last-child,.ptable .ptrow>.pc{margin-bottom:0!important}
  .ptable .ptrow{padding-bottom:32px!important}.ptable .ptrow+.ptrow{padding-top:32px!important}
 }
-.hab .bal{text-wrap:pretty!important}
+/* r63 re:Fresh illustrated funnel, diagram left */
+.wrongrow.inv{grid-template-columns:1.2fr 1fr;align-items:center}
+.wrongrow.inv .fill{margin:0;max-width:480px;width:100%}
+.wrongrow.inv .fill svg{width:100%;height:auto;display:block;overflow:visible}
+.fill .fb{transform-box:fill-box;transform-origin:center;transform:scaleX(.2);opacity:0;transition:transform .7s ease var(--d),opacity .7s ease var(--d)}
+.fill.in .fb{transform:none;opacity:1}
+@media (max-width:900px){.wrongrow.inv{grid-template-columns:1fr!important}.wrongrow.inv>div{order:-1}}
