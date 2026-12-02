@@ -1791,3 +1791,8 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
 @media (max-width:900px){.wrongrow.inv{grid-template-columns:1fr!important}.wrongrow.inv>div{order:-1}}
 /* r64 yellow pages: headings black like the blue/red pages; labels stay yellow */
 body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="#f5a800"] main h3{color:var(--ink)!important}
+/* r65 shelf chart note gap; two-card reflections; moisture label */
+.s2note,.s2noteh{padding-left:40px}
+.rcards:has(>.rcard:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+.moist{font-weight:600;font-size:13.5px}
+@media (max-width:900px){.s2note,.s2noteh{padding-left:0}}
