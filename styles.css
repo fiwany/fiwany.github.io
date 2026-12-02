@@ -1846,3 +1846,6 @@ body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="
 /* r69 brand: keywords tighter; moodboards stacked full width, one-line captions */
 .kw h4{margin-bottom:2px!important}.kw p{margin-top:0!important}
 @media (min-width:901px){.mbdirs{grid-template-columns:1fr!important;row-gap:56px!important}.mbdir>p.mbn{white-space:nowrap}}
+/* r70 final moodboard in one row; sticker photos fit one screen */
+@media (min-width:701px){.mbfin{max-width:none!important}
+ .row.stk{max-width:min(100%,calc((100vh - 380px) * 1.55));margin-left:auto;margin-right:auto}}
