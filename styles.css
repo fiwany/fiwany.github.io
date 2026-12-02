@@ -1782,3 +1782,4 @@ p.vcap{font-size:15px;font-weight:300;color:var(--muted);font-style:normal}
  .ptable .ptrow>.pc>p:last-child,.ptable .ptrow>.pc{margin-bottom:0!important}
  .ptable .ptrow{padding-bottom:32px!important}.ptable .ptrow+.ptrow{padding-top:32px!important}
 }
+.hab .bal{text-wrap:pretty!important}
