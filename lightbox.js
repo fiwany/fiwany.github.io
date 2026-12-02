@@ -31,7 +31,7 @@ new MutationObserver(function(){bind();}).observe(document.documentElement,{chil
     var desk=window.innerWidth>900 && window.matchMedia('(hover:hover)').matches;
     var avail=window.innerHeight-HEAD-PAD;
     document.querySelectorAll('main section.blk').forEach(function(s){
-      var list=imgs(s); apply(list,0); if(!desk||!list.length) return;
+      var list=imgs(s); apply(list,0); if(!desk||!list.length||s.querySelector('.nofit')) return;
       if(s.getBoundingClientRect().height<=avail) return;
       var lo=MIN, hi=Math.max.apply(null,list.map(function(i){return i.getBoundingClientRect().height}));
       if(hi<=MIN) return;

@@ -1852,3 +1852,6 @@ body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="
 /* r71 capped figures shrink to their photo, caption wraps under it */
 figure.capd{display:table!important;margin-left:auto!important;margin-right:auto!important;justify-self:center}
 figure.capd>figcaption{display:table-caption;caption-side:bottom}
+/* r72 capped photos in a row sit side by side, centred */
+.row:has(>figure.capd){display:flex!important;justify-content:center;align-items:flex-start;gap:28px}
+.row>figure.capd{margin:0!important}
