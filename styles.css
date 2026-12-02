@@ -1813,3 +1813,26 @@ body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="
  .tlrecm .fk{margin:0}.tlrecm .rec{border-left:3px solid var(--accent);padding-left:12px}.tlrecm .rec h4{font-size:16px;margin-bottom:2px}.tlrecm .rec p{font-size:14.5px!important;margin:0}
 }
 @media (max-width:900px),(hover:none){.tline li[data-map]::after{display:none}}
+/* r67 Prebiotic Soda: brand colours for prototypes, hypotheses visual */
+.fdot.o{background:#d53626;border-color:#d53626;color:#fff;outline-color:#d53626}
+.fdot.t{background:#273c93;border-color:#273c93;color:#fff}
+.fdot.g{background:#f5a800;border-color:#f5a800;color:#231f20}
+.fdot.k{background:#513e36;border-color:#513e36}
+.scard.o{border-color:#d53626}.scard.o h4{background:#d53626;color:#fff}
+.scard.t{border-color:#273c93}.scard.t h4{background:#273c93;color:#fff}
+.scard.g{border-color:#f5a800}.scard.g h4{background:#f5a800;color:#231f20}
+.rc.o{border-top-color:#d53626}.rc.t{border-top-color:#273c93}.rc.g{border-top-color:#f5a800}
+.rc.o h4{color:#b02a1d!important}.rc.t h4{color:#273c93!important}.rc.g h4{color:#9a6a00!important}
+.hyp{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:20px;align-items:center;background:#f6f5f2;border-radius:var(--r);padding:36px 32px}
+.hcard{position:relative;background:#fff;border-radius:16px;padding:22px 22px 24px;box-shadow:0 2px 10px rgba(0,0,0,.05);border-top:4px solid #513e36}
+.hcard::after{content:"";position:absolute;bottom:-11px;width:22px;height:22px;background:#fff;transform:rotate(45deg);border-radius:0 0 4px 0}
+.hcard.mk::after{left:32px}.hcard.rd::after{right:32px}
+.hk{font-size:12px!important;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px!important}
+.hq{font-size:17px!important;line-height:1.45;margin:0!important;color:var(--ink)}
+.hmid{display:flex;align-items:center;gap:6px;color:#9a948d}
+.hmid svg{width:44px;flex:none}
+.hbridge{flex:1;background:var(--accent);border-radius:16px;padding:20px 18px;text-align:center}
+.hbridge .hk{color:#231f20}
+.hbridge p:last-child{font-size:16px!important;line-height:1.45;margin:0;color:#231f20;font-weight:500}
+.hfoot{text-align:center;font-size:15px!important;color:var(--muted);margin-top:14px!important}
+@media (max-width:900px){.hyp{grid-template-columns:1fr;padding:20px 16px;gap:14px}.hmid{flex-direction:column}.hmid svg{transform:rotate(90deg);width:36px}.hcard::after{display:none}}
