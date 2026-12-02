@@ -1796,3 +1796,20 @@ body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="
 .rcards:has(>.rcard:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
 .moist{font-weight:600;font-size:13.5px}
 @media (max-width:900px){.s2note,.s2noteh{padding-left:0}}
+/* r66 Sensory Bot: recommendations shown from the workshop milestone */
+.mapwrap .recpanel{position:absolute;inset:20px;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:2}
+.recpanel .fk{margin:0}
+.recpanel .rec{border-left:3px solid var(--accent);padding-left:16px}
+.recpanel .rec h4{font-size:17px;margin-bottom:4px}
+.recpanel .rec p{font-size:15px!important;margin:0}
+.changed.showrec .recpanel{opacity:1;pointer-events:auto}
+.changed.showrec .maphint{opacity:0}
+.changed.showrec .lmap{opacity:0!important}
+.changed.showrec .mlegend,.changed.showrec .vnote{opacity:0!important}
+.tlrecm{display:none}
+@media (max-width:900px),(hover:none){
+ .mapwrap .recpanel{display:none}
+ .tlrecm{display:flex;flex-direction:column;gap:14px;margin-top:16px;background:#f6f5f2;border-radius:12px;padding:16px}
+ .tlrecm .fk{margin:0}.tlrecm .rec{border-left:3px solid var(--accent);padding-left:12px}.tlrecm .rec h4{font-size:16px;margin-bottom:2px}.tlrecm .rec p{font-size:14.5px!important;margin:0}
+}
+@media (max-width:900px),(hover:none){.tline li[data-map]::after{display:none}}
