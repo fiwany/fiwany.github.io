@@ -1843,3 +1843,6 @@ body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="
 .scard h4{font-size:15px!important;white-space:nowrap}
 @media (max-width:900px){.scard h4{white-space:normal}}
 .recpanel .sbfind h4{font-size:24px}.recpanel .sbfind p{margin-bottom:14px}.recpanel .rec h4{font-size:17px!important}
+/* r69 brand: keywords tighter; moodboards stacked full width, one-line captions */
+.kw h4{margin-bottom:2px!important}.kw p{margin-top:0!important}
+@media (min-width:901px){.mbdirs{grid-template-columns:1fr!important;row-gap:56px!important}.mbdir>p.mbn{white-space:nowrap}}
