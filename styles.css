@@ -1849,3 +1849,6 @@ body.more main h2,body.more main h3,body[style*="#f5a800"] main h2,body[style*="
 /* r70 final moodboard in one row; sticker photos fit one screen */
 @media (min-width:701px){.mbfin{max-width:none!important}
  .row.stk{max-width:min(100%,calc((100vh - 380px) * 1.55));margin-left:auto;margin-right:auto}}
+/* r71 capped figures shrink to their photo, caption wraps under it */
+figure.capd{display:table!important;margin-left:auto!important;margin-right:auto!important;justify-self:center}
+figure.capd>figcaption{display:table-caption;caption-side:bottom}
